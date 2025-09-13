@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #deeb2b, #3a6073);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      text-align: center;
+      padding: 20px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+    nav {
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: yellow;
+    }
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+    .chatbox {
+      width: 60%;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .messages {
+      height: 250px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .messages p {
+      margin: 5px 0;
+    }
+    .user {
+      color: #00ffea;
+      font-weight: bold;
+    }
+    .bot {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+    input[type="text"] {
+      width: 80%;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      padding: 10px 15px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #ffcc00;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #ffaa00;
+    }
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      padding: 10px;
+      background: rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <header>🎓 Smart Campus Assistant</header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Schedules</a>
+    <a href="#">Library</a>
+    <a href="#">Dining</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h2>Welcome to Smart Campus Assistant</h2>
+    <p>Ask me about campus schedules, facilities, dining, library services, or procedures.</p>
+
+    <div class="chatbox">
+      <div class="messages" id="messages"></div>
+      <input type="text" id="userInput" placeholder="Type your question here..." onkeydown="if(event.key==='Enter'){sendMessage()}">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Hackathon Project | Team SmartCampus
+  </footer>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const messages = document.getElementById("messages");
+
+      if (input.value.trim() === "") return;
+
+      // Show user message
+      const userMsg = document.createElement("p");
+      userMsg.classList.add("user");
+      userMsg.textContent = "👨‍🎓 You: " + input.value;
+      messages.appendChild(userMsg);
+
+      // Bot response (simple rules for demo)
+      const botMsg = document.createElement("p");
+      botMsg.classList.add("bot");
+
+      let reply = "🤖 Sorry, I don't have that info yet.";
+
+      if (input.value.toLowerCase().includes("library")) {
+        reply = "📚 The library is open from 8 AM - 8 PM daily.";
+      } else if (input.value.toLowerCase().includes("dining")) {
+        reply = "🍴 The dining hall serves breakfast (7-9 AM), lunch (12-2 PM), and dinner (7-9 PM).";
+      } else if (input.value.toLowerCase().includes("schedule")) {
+        reply = "📅 You can check schedules on the official campus portal.";
+      } else if (input.value.toLowerCase().includes("facilities")) {
+        reply = "🏫 Campus has labs, sports complex, and study lounges available.";
+      }
+
+      botMsg.textContent = reply;
+      messages.appendChild(botMsg);
+
+      // Auto scroll to latest message
+      messages.scrollTop = messages.scrollHeight;
+
+      // Clear input
+      input.value = "";
+    }
+  </script>
+</body>
+</htm>
